@@ -1,0 +1,199 @@
+/* ===================================
+   NAVIGATION BUTTONS CSS
+   For Top Navigation Bar Links
+   =================================== */
+
+/* Container for top navigation */
+.navbar,
+nav {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid #3498db;
+}
+
+/* Navigation container/wrapper */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Logo/Brand styling */
+.logo,
+.navbar .container > a:first-child {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3498db;
+    text-decoration: none;
+    margin-right: auto;
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    color: #2980b9;
+    transform: scale(1.05);
+}
+
+/* Navigation links wrapper */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Individual navigation link buttons */
+.nav-links a,
+.container > a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white !important;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ripple effect on buttons */
+.nav-links a::before,
+.container > a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transition: width 0.6s, height 0.6s;
+}
+
+.nav-links a:hover::before,
+.container > a:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Hover state for navigation buttons */
+.nav-links a:hover,
+.container > a:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.5);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Active state for current page */
+.nav-links a.active,
+.container > a.active {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.5);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.nav-links a.active:hover {
+    background: linear-gradient(135deg, #229954 0%, #1e8449 100%);
+}
+
+/* Welcome text styling */
+.nav-links span,
+.container > span {
+    color: #ecf0f1;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+/* Logout button - special styling */
+.btn-logout,
+a[href*="logout"] {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%) !important;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3) !important;
+}
+
+.btn-logout:hover,
+a[href*="logout"]:hover {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%) !important;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5) !important;
+}
+
+/* Responsive design for navigation buttons */
+@media (max-width: 768px) {
+    .navbar,
+    nav {
+        padding: 12px 15px;
+    }
+    
+    .container {
+        gap: 10px;
+    }
+    
+    .nav-links {
+        gap: 8px;
+    }
+    
+    .nav-links a,
+    .container > a {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .logo {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links a,
+    .container > a {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .nav-links span {
+        display: none; /* Hide "Welcome, Admin User" on very small screens */
+    }
+}
+
+/* Focus state for accessibility */
+.nav-links a:focus,
+.container > a:focus {
+    outline: 3px solid rgba(52, 152, 219, 0.5);
+    outline-offset: 2px;
+}
+
+/* Animation for page load */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-links a,
+.container > a {
+    animation: slideIn 0.4s ease-out backwards;
+}
+
+.nav-links a:nth-child(1) { animation-delay: 0.1s; }
+.nav-links a:nth-child(2) { animation-delay: 0.2s; }
+.nav-links a:nth-child(3) { animation-delay: 0.3s; }
+.nav-links a:nth-child(4) { animation-delay: 0.4s; }
+.nav-links a:nth-child(5) { animation-delay: 0.5s; }
